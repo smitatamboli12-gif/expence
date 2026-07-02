@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Expense Tracker</title>
+
+    <style>
+
+        body{
+            font-family: Arial, Helvetica, sans-serif;
+            background-color:#111827;
+            color:white;
+            text-align:center;
+        }
+
+        input,select{
+            padding:10px;
+            margin:10px;
+        }
+
+        button{
+            padding:10px 20px;
+            background-color:tomato;
+            color:white;
+            border:none;
+            border-radius:5px;
+            cursor:pointer;
+            margin:5px;
+        }
+
+        ul{
+            list-style:none;
+            padding:0;
+        }
+
+        li{
+            background:#1f2937;
+            padding:10px;
+            margin:10px auto;
+            width:400px;
+            border-radius:5px;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<h1>Expense Tracker</h1>
+
+<h2 id="balance">Balance : ₹0</h2>
+
+<p id="income">Income : ₹0</p>
+
+<p id="expense">Expense : ₹0</p>
+
+<input id="item" type="text" placeholder="Groceries">
+
+<input id="amount" type="number" placeholder="Amount">
+
+<br>
+
+<select id="type">
+
+    <option>Expense</option>
+
+    <option>Income</option>
+
+</select>
+
+<select id="category">
+
+    <option>Food</option>
+
+    <option>Salary</option>
+
+    <option>Transport</option>
+
+    <option>Entertainment</option>
+
+    <option>Shopping</option>
+
+    <option>Bill</option>
+
+    <option>Other</option>
+
+</select>
+
+<br>
+
+<button id="addBtn">
+
+    Add Entry
+
+</button>
+
+<button id="clearBtn">
+
+    Clear All
+
+</button>
+
+<h2>
+
+    Recent Entries
+
+</h2>
+
+<ul id="entries"></ul>
+
+<script>
+
+let transactions = [];
+
+const addBtn =
+document.getElementById("addBtn");
+
+const clearBtn =
+document.getElementById("clearBtn");
+
+addBtn.addEventListener("click", function(){
+
+    let item =
+    document.getElementById("item").value;
+
+    let amount =
+    document.getElementById("amount").value;
+
+    let type =
+    document.getElementById("type").value;
+
+    let category =
+    document.getElementById("category").value;
+
+    if(item === "" || amount === "")
+    {
+        alert("Please fill all fields");
+        return;
+    }
+
+    let transaction = {
+
+        item:item,
+
+        amount:Number(amount),
+
+        type:type,
+
+        category:category
+
+    };
+
+    transactions.push(transaction);
+
+    displayEntries();
+
+});
+
+function displayEntries(){
+
+    let list =
+    document.getElementById("entries");
+
+    list.innerHTML = "";
+
+    let income = 0;
+
+    let expense = 0;
+
+    transactions.forEach(function(t){
+
+        let li =
+        document.createElement("li");
+
+        li.textContent =
+
+        t.item +
+
+        " | ₹" +
+
+        t.amount +
+
+        " | " +
+
+        t.type +
+
+        " | " +
+
+        t.category;
+
+        list.appendChild(li);
+
+        if(t.type === "Income")
+        {
+            income += t.amount;
+        }
+        else
+        {
+            expense += t.amount;
+        }
+
+    });
+
+    let balance = income - expense;
+
+    document.getElementById("balance")
+    .innerText = "Balance : ₹" + balance;
+
+    document.getElementById("income")
+    .innerText = "Income : ₹" + income;
+
+    document.getElementById("expense")
+    .innerText = "Expense : ₹" + expense;
+
+}
+
+clearBtn.addEventListener("click", function(){
+
+    transactions = [];
+
+    document.getElementById("entries")
+    .innerHTML = "";
+
+    document.getElementById("balance")
+    .innerText = "Balance : ₹0";
+
+    document.getElementById("income")
+    .innerText = "Income : ₹0";
+
+    document.getElementById("expense")
+    .innerText = "Expense : ₹0";
+
+});
+
+</script>
+
+</body>
+</html>
